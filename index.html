@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louay Saidi – Web developer</title>
+<meta name="description" content="Portfolio of Louay Saidi, software engineering student in Tunis. React, Angular, NestJS and Spring Boot projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --ink:#14213d; --muted:#4d5a70; --line:#14213d; --rule:#d5dae3;
+  --accent:#f2b705; --link:#1f3a5f; --surface:#ffffff;
+  --gutter:64px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1624; --ink:#eef1f6; --muted:#a3aec2; --line:#eef1f6; --rule:#26324a;
+    --accent:#f2b705; --link:#9cc0f5; --surface:#16203a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1624; --ink:#eef1f6; --muted:#a3aec2; --line:#eef1f6; --rule:#26324a;
+  --accent:#f2b705; --link:#9cc0f5; --surface:#16203a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+/* The track: a line the whole page hangs from, with a robot that follows it */
+.track{position:absolute;top:0;bottom:0;left:calc(var(--gutter)/2 - 1px);width:3px;background:var(--line)}
+.robot{position:fixed;left:calc(var(--gutter)/2 - 14px);top:12vh;width:28px;height:34px;z-index:5;pointer-events:none;
+  background:var(--accent);border-radius:8px 8px 5px 5px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line);transition:top .12s linear}
+.robot::before,.robot::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.robot::before{left:6px}.robot::after{right:6px}
+.page{position:relative;padding-left:var(--gutter)}
+.wrap{max-width:46rem;padding:0 24px 0 28px}
+
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-weight:700;font-size:clamp(2.9rem,9vw,5.6rem);letter-spacing:-.03em}
+h2{font-weight:700;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;position:relative;margin-bottom:1.6rem}
+h2::before{content:"";position:absolute;left:calc(-28px - var(--gutter)/2 - 8px);top:.32em;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+h3{font-weight:500;font-size:1.3rem;letter-spacing:-.01em}
+section{padding:4.5rem 0 0}
+.lead{font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.5;color:var(--muted);max-width:36rem;margin:1.6rem 0 0}
+.lead strong{color:var(--ink);font-weight:600}
+
+header.hero{padding:clamp(3.5rem,12vh,7rem) 0 1rem}
+.hero h1 span{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);font-size:1rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#14213d}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{background:var(--ink);color:var(--bg)}
+nav.jump{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.98rem}
+nav.jump a{color:var(--muted)}
+
+.entry{padding:1.4rem 0;border-top:1px solid var(--rule)}
+.entry:first-of-type{border-top:2px solid var(--ink)}
+.entry .meta{color:var(--muted);font-size:.95rem;margin:.2rem 0 .7rem}
+.entry p{margin:.4rem 0}
+.entry ul{margin:.5rem 0 0;padding-left:1.1rem}
+.entry li{margin:.25rem 0}
+.entry ul.stack{display:flex;flex-wrap:wrap;gap:.4rem;padding-left:0;margin:.9rem 0 0;list-style:none}
+.stack li{margin:0;font-size:.86rem;padding:.15rem .6rem;border:1px solid var(--rule);border-radius:99px;background:var(--surface)}
+.links{margin-top:.9rem;font-weight:500}
+.links a+a{margin-left:1.2rem}
+
+dl.skills{margin:0}
+dl.skills div{display:grid;grid-template-columns:9.5rem 1fr;gap:.3rem 1rem;padding:.8rem 0;border-top:1px solid var(--rule)}
+dl.skills div:first-child{border-top:2px solid var(--ink)}
+dt{font-weight:600}dd{margin:0;color:var(--muted)}
+
+.about p{max-width:38rem;margin:0 0 1rem}
+footer{padding:5rem 0 3rem;color:var(--muted);font-size:.92rem}
+.theme{position:fixed;right:16px;top:14px;z-index:6;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:.35rem .7rem;font:500 .85rem "IBM Plex Sans",sans-serif;cursor:pointer}
+
+@media (max-width:640px){
+  :root{--gutter:36px}
+  .wrap{padding:0 18px 0 22px}
+  h2::before{left:calc(-22px - var(--gutter)/2 - 8px)}
+  .robot{width:22px;height:28px;left:calc(var(--gutter)/2 - 11px)}
+  dl.skills div{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.robot{transition:none}}
+</style>
+</head>
+<body>
+<button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+<div class="page">
+  <div class="track" aria-hidden="true"></div>
+  <div class="robot" id="robot" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <h1><span>Louay</span><span>Saidi</span></h1>
+      <p class="lead"><strong>Software engineering student in Tunis.</strong> I build web platforms with React, Angular and NestJS, and I race a line-follower robot with my university club.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="Louay_Saidi_CV_EN.pdf">Download my CV</a>
+      </div>
+      <nav class="jump" aria-label="Page sections">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#club">Club</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p>I’m in my third year of a bachelor’s degree in Software Engineering and Information Systems at ITEAM University. I like building things people actually use, from a coworking management tool to an online store for digital invitations.</p>
+      <p>Before software, I ran social media and online shops for small businesses. That taught me to think about the customer first, and I still start every project by asking who will use it.</p>
+      <p>I’m looking for an end-of-studies internship in web development.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="entry">
+        <h3>Liletna.tn</h3>
+        <p class="meta">Digital invitations platform · June to September 2026</p>
+        <p>A Tunisian platform for selling digital invitations online. I co-created it, built several invitation templates, and ran its social media and ad campaigns.</p>
+        <ul class="stack" aria-label="Technologies"><li>NestJS</li><li>React</li><li>AWS S3</li></ul>
+        <p class="links"><a href="https://github.com/louuaysaidi/liletna">Source code</a><a href="https://liletna.tn">Live site</a></p>
+      </article>
+      <article class="entry">
+        <h3>CoSpot</h3>
+        <p class="meta">Coworking space management · February to May 2026</p>
+        <p>A university team project built with Scrum. As Scrum Master I ran the meetings, organized the sprints and tracked progress, and I also worked on both the Angular frontend and the PHP backend.</p>
+        <ul class="stack" aria-label="Technologies"><li>Angular</li><li>PHP</li><li>MySQL</li><li>Git</li></ul>
+        <p class="links"><a href="https://github.com/louuaysaidi/cospot">Source code</a></p>
+      </article>
+      <article class="entry">
+        <h3>Training center platform with chatbot</h3>
+        <p class="meta">Internship at the National Informatics Centre (CNI) · July 2026</p>
+        <p>A web platform for a training center, with an interactive chatbot that answers students’ questions and helps them find information and services.</p>
+        <ul class="stack" aria-label="Technologies"><li>React</li><li>Python</li><li>REST API</li><li>MySQL</li></ul>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="entry">
+        <h3>Intern, National Informatics Centre (CNI)</h3>
+        <p class="meta">Tunis · July 2026</p>
+        <p>Developed the training center platform and its chatbot.</p>
+      </article>
+      <article class="entry">
+        <h3>Community Manager, Agence Dot</h3>
+        <p class="meta">2024</p>
+        <ul><li>Managed the social media accounts of the agency’s clients</li><li>Created content, scheduled posts and engaged the community</li></ul>
+      </article>
+      <article class="entry">
+        <h3>Freelance e-commerce and community manager</h3>
+        <p class="meta">2022 to 2023</p>
+        <ul><li>Managed social media for online stores</li><li>Handled the e-commerce process: product advertising, order tracking and delivery</li></ul>
+      </article>
+    </section>
+
+    <section id="club">
+      <h2>Future Technology Club</h2>
+      <article class="entry">
+        <h3>Vice President, Project Management</h3>
+        <p class="meta">2026 to present · ITEAM University</p>
+        <p>I oversee the club’s projects and track their progress.</p>
+      </article>
+      <article class="entry">
+        <h3>Vice President, Digital Marketing</h3>
+        <p class="meta">2025 to 2026</p>
+        <ul><li>Managed the club’s social media and marketing strategy</li><li>Took part in robotics competitions with a line-follower robot: CRBOT ISIMM V3.0 (December 2025) and EnstaRobots 6.0 (February 2026)</li></ul>
+      </article>
+      <article class="entry">
+        <h3>Organizing member, iSERoboT Hackathon 2.0</h3>
+        <p class="meta">May 2025 · Tunis Science City</p>
+        <p>Helped organize a 24-hour robotics hackathon with over 400 students from Higher Institutes of Technological Studies (ISET) across Tunisia.</p>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Java, Python, JavaScript, PHP, SQL</dd></div>
+        <div><dt>Frameworks</dt><dd>Angular, React, Node.js, NestJS, Spring Boot</dd></div>
+        <div><dt>Databases</dt><dd>MySQL</dd></div>
+        <div><dt>Tools and cloud</dt><dd>Git, GitHub, AWS S3</dd></div>
+        <div><dt>Methods</dt><dd>Scrum</dd></div>
+        <div><dt>Spoken languages</dt><dd>Arabic (native), French (B2), English (B2)</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="lead" style="margin-top:0">Want to work together or have an internship to offer? Send me a message.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:louuaysaidi@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN/">LinkedIn</a>
+        <a class="btn" href="https://github.com/louuaysaidi">GitHub</a>
+      </div>
+    </section>
+
+    <footer>© 2026 Louay Saidi · Tunis, Tunisia</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var robot=document.getElementById('robot');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place(){
+    if(still)return;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var f=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    robot.style.top=(12+f*(window.innerHeight*0.76-34))+'px';
+  }
+  window.addEventListener('scroll',place,{passive:true});
+  window.addEventListener('resize',place);
+  place();
+
+  var btn=document.getElementById('theme'),root=document.documentElement;
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||
+      (!root.getAttribute('data-theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
