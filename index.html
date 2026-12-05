@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Louay Saidi – Software Engineering Student</title>
-<meta name="description" content="Portfolio of Louay Saidi, software engineering student in Tunis. Full-stack projects with React, Angular and NestJS. Seeking a PFE internship.">
+<meta name="description" content="Portfolio of Louay Saidi, software engineering student at iTeam University. Full-stack projects with React, Angular and NestJS. Seeking a PFE internship.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f2f4;--ink:#14161a;--muted:#5b6068;--accent:#1d4ed8;--rule:#d5d8dd;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#101216;--ink:#eceef1;--muted:#9aa0a8;--accent:#6c8cff;--rule:#2a2e35;color-scheme:dark}}
+:root{--bg:#2a2fd9;--ink:#fff8ec;--muted:#c4c9ff;--accent:#ffd84d;--on-accent:#14165a;--rule:rgba(255,248,236,.28);color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -36,9 +35,9 @@ h2{font-size:15px;color:var(--muted);font-weight:500;margin:0 0 16px}
 .status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:10px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;padding:10px 18px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:500;transition:background .15s,color .15s}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.btn.main{background:var(--ink);color:var(--bg)}
-.btn.main:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.main:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 details{border-top:1px solid var(--rule)}
 details:last-of-type{border-bottom:1px solid var(--rule)}
 summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
@@ -78,8 +77,7 @@ footer{color:var(--muted);font-size:14px;padding-bottom:32px}
     <p class="status" data-i="status"></p>
     <div class="btns">
       <a class="btn main" href="#work" data-i="work_btn"></a>
-      <a class="btn" href="Louay_Saidi_CV_EN.pdf" data-i="cv_en"></a>
-      <a class="btn" href="Louay_Saidi_CV_FR.pdf" data-i="cv_fr"></a>
+      <a class="btn" id="cv" href="Louay_Saidi_CV_EN.pdf" data-i="cv"></a>
     </div>
   </section>
 
@@ -87,11 +85,11 @@ footer{color:var(--muted);font-size:14px;padding-bottom:32px}
     <h2 data-i="work_h"></h2>
 
     <details name="p" open>
-      <summary><span><strong>Liletna.tn</strong><small data-i="p1_s"></small></span></summary>
+      <summary><span><strong>Liletna</strong><small data-i="p1_s"></small></span></summary>
       <div class="more">
         <p data-i="p1_d"></p>
         <p class="stack">NestJS · React · AWS S3</p>
-        <div class="links"><a href="https://liletna.tn" data-i="live"></a><a href="https://github.com/louuaysaidi/liletna" data-i="code"></a></div>
+        <div class="links"><a href="https://liletna.online" data-i="live"></a><a href="https://github.com/louuaysaidi/liletna" data-i="code"></a></div>
       </div>
     </details>
 
@@ -100,7 +98,7 @@ footer{color:var(--muted);font-size:14px;padding-bottom:32px}
       <div class="more">
         <p data-i="p2_d"></p>
         <p class="stack">Angular · PHP · MySQL · Scrum</p>
-        <div class="links"><a href="https://github.com/louuaysaidi/cospot" data-i="code"></a></div>
+        <div class="links"><a href="https://cospot.live" data-i="live"></a><a href="https://github.com/louuaysaidi/cospot" data-i="code"></a></div>
       </div>
     </details>
 
@@ -116,6 +114,7 @@ footer{color:var(--muted);font-size:14px;padding-bottom:32px}
   <section id="about" class="about">
     <h2 data-i="about_h"></h2>
     <p data-i="about_1"></p>
+    <p data-i="about_dev"></p>
     <p data-i="about_2"></p>
   </section>
 
@@ -137,9 +136,9 @@ var LINKEDIN = "https://www.linkedin.com/in/louuaysaidi";
 
 var T = {
   en:{
-    lead:"Software engineering student in Tunis. I build full-stack products and race a line-follower robot.",
+    lead:"Software engineering student at iTeam University. I build software people actually use.",
     status:"Looking for a PFE internship, 2027.",
-    work_btn:"See my work", cv_en:"CV (EN)", cv_fr:"CV (FR)",
+    work_btn:"See my work", cv:"Download CV",
     work_h:"Selected work", live:"Live site", code:"Source code",
     p1_s:"Digital invitations, sold online",
     p1_d:"A Tunisian platform for selling digital invitations. I co-created it, built several invitation templates and ran its social media and ad campaigns.",
@@ -148,14 +147,15 @@ var T = {
     p3_n:"Training center chatbot", p3_s:"Internship at CNI",
     p3_d:"A web platform for a training center, with a chatbot that answers students' questions and helps them find information and services.",
     about_h:"About",
-    about_1:"Third-year student at iTeam University. I like building things people actually use, and I start every project by asking who will use it.",
-    about_2:"Vice President of Project Management at the Future Technology Club, where I also race robots.",
+    about_1:"I started in e-commerce, managing online stores and social media for small businesses. It taught me to design around the customer, and I still approach every project that way.",
+    about_dev:"On the development side, I build full-stack applications: React and Angular on the frontend, NestJS and PHP on the backend, with MySQL for data and AWS S3 for storage. I have launched two live platforms, Liletna and CoSpot, built a chatbot platform during my internship at the National Informatics Centre, and worked as Scrum Master, running sprints for a team project.",
+    about_2:"As Vice President of Project Management at the Future Technology Club, I coordinate the club’s projects and compete in robotics competitions.",
     contact_h:"Contact"
   },
   fr:{
-    lead:"Étudiant en génie logiciel à Tunis. Je construis des produits full-stack et je fais courir un robot suiveur de ligne.",
+    lead:"Étudiant en génie logiciel à iTeam University. Je construis des logiciels que les gens utilisent vraiment.",
     status:"À la recherche d'un stage PFE, 2027.",
-    work_btn:"Voir mes projets", cv_en:"CV (EN)", cv_fr:"CV (FR)",
+    work_btn:"Voir mes projets", cv:"Télécharger mon CV",
     work_h:"Projets", live:"Site en ligne", code:"Code source",
     p1_s:"Invitations digitales en ligne",
     p1_d:"Une plateforme tunisienne de vente d'invitations digitales. Co-créateur, j'ai développé plusieurs modèles d'invitations et géré les réseaux sociaux et les campagnes publicitaires.",
@@ -164,14 +164,16 @@ var T = {
     p3_n:"Chatbot pour centre de formation", p3_s:"Stage au CNI",
     p3_d:"Une plateforme web pour un centre de formation, avec un chatbot qui répond aux questions des étudiants et les aide à trouver informations et services.",
     about_h:"À propos",
-    about_1:"Étudiant en 3ème année à iTeam University. J'aime construire des choses que les gens utilisent vraiment, et je commence chaque projet en me demandant qui va l'utiliser.",
-    about_2:"Vice-président Gestion de projets au Future Technology Club, où je fais aussi courir des robots.",
+    about_1:"J'ai commencé dans l'e-commerce, en gérant des boutiques en ligne et des réseaux sociaux pour de petites entreprises. Cette expérience m'a appris à concevoir autour du client, et j'aborde encore chaque projet ainsi.",
+    about_dev:"Côté développement, je construis des applications full-stack : React et Angular pour le frontend, NestJS et PHP pour le backend, avec MySQL pour les données et AWS S3 pour le stockage. J'ai mis en ligne deux plateformes, Liletna et CoSpot, développé une plateforme avec chatbot lors de mon stage au Centre National de l'Informatique, et été Scrum Master en animant les sprints d'un projet d'équipe.",
+    about_2:"Vice-président Gestion de projets au Future Technology Club, je coordonne les projets du club et je participe à des compétitions de robotique.",
     contact_h:"Contact"
   }
 };
 
 function setLang(l){
   document.documentElement.lang = l;
+  document.getElementById("cv").href = "Louay_Saidi_CV_" + l.toUpperCase() + ".pdf";
   document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = T[l][el.dataset.i]; });
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l === l); });
   try{ localStorage.setItem("lang", l); }catch(e){}
